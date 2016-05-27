@@ -49,7 +49,7 @@ GroupDocs.Conversion for .Net can be easily integrated into any type of .Net app
 
 `using System.IO;`
 
-6 - Set input and output files path - In case of files on local system
+6 - Set input and output files path - In case of files on local system at class level of Default.aspx.cs
 
   `private string storagePath = @"H:\filestoconvert\"; // input files directory`
 
@@ -123,7 +123,17 @@ We have to give CustomName of file otherwise it will generate PDF file with some
                             
 `string convertedDocumentPath = conversionHandler.Convert<String>(memStream, saveOptions);`
 
+9 - Implementation of Step 8
 
+Define some member variables at class level of Default.aspx.cs below with paths variables
+
+`private string inputFile = string.Empty; `
+      
+`ConversionConfig conversionConfig = null;`
+
+`ConversionHandler conversionHandler = null;`
+
+`private string convertedDocumentPath = string.Empty; `
 
 
 ### Other Resources
