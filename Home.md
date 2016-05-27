@@ -98,8 +98,8 @@ b. `ConversionHandler conversionHandler = new ConversionHandler(conversionConfig
 c. `String convertedDocumentPath = conversionHandler.Convert<string>(inputFile, new PdfSaveOptions { OutputType = OutputType.String });`
               
 or Firstly create the PdfSaveOptions object and pass as parameter      
-      ```   
-       PdfSaveOptions saveOptions = new PdfSaveOptions(){OutputType = OutputType.String};
+       
+   ```    PdfSaveOptions saveOptions = new PdfSaveOptions(){OutputType = OutputType.String};
 
        String convertedDocumentPath = conversionHandler.Convert<string>(inputFile, saveOptions);
 ```
@@ -107,10 +107,10 @@ During conversion of not supported inputFile conversionHandler.Convert<string> t
 
 In case of conversion via stream we have to do bit more changes. First two steps are same but bit changes in third step. What stream does is actually read all file data in stream and write as a PDF file for all file formats that may be supported or not. So we have to check first that format is supported or not as 
 
-`  var availableConversions = conversionHandler.GetSaveOptions(Path.GetExtension(inputFile).Replace(".", ""));`
+`var availableConversions = conversionHandler.GetSaveOptions(Path.GetExtension(inputFile).Replace(".", ""));`
 
 If format not supported then it will through exception and we will catch it. Next step is creating PdfSaveOptions object
-```                          
+```
 PdfSaveOptions saveOptions = new PdfSaveOptions() {
                                 ConvertFileType = PdfSaveOptions.PdfFileType.Pdf,
                                 PageNumber = 1,
@@ -119,12 +119,13 @@ PdfSaveOptions saveOptions = new PdfSaveOptions() {
                                 OutputType = OutputType.String };
 ```
 We have to give CustomName of file otherwise it will generate PDF file with some random numbers 
-
-`var memStream = new MemoryStream(File.ReadAllBytes(storagePath + "" + inputFile));`
+```
+var memStream = new MemoryStream(File.ReadAllBytes(storagePath + "" + inputFile));
                             
-`string convertedDocumentPath = conversionHandler.Convert<String>(memStream, saveOptions);`
-
+string convertedDocumentPath = conversionHandler.Convert<String>(memStream, saveOptions);
+```
 9 - Define some member variables at class level of Default.aspx.cs below with paths variables
+
 ```
 private string inputFile = string.Empty; 
       
@@ -211,8 +212,9 @@ on convert button click. Here is code explanation
              }
          }
  }
-
 ```
+
+
 ### Other Resources
 In order to learn GroupDocs.Conversion for .NET, you may go through the learning resources:
 
