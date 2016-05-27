@@ -29,17 +29,17 @@ Adding Custom Fonts
 ###Integration
 GroupDocs.Conversion for .Net can be easily integrated into any type of .Net application either desktop application (windows form based or WPF) or web application either webform based or MVC web application. Converting files to PDF requires just few lines of code. Creating a asp.net webform application and listing all steps to integrate GroupDocs.Conversion for .Net for pdf conversion
 
-Create a simple webform application
+1. Create a simple webform application
 
-Design your default.aspx code as below by adding two listbox controls for source and target files along with an asp button control in between
+2. Design your default.aspx code as below by adding two listbox controls for source and target files along with an asp button control in between
 ![promisechains](https://cloud.githubusercontent.com/assets/19569320/15607652/10180886-242e-11e6-9d5c-387560efea77.png)
 
-Double click on the button to add a method in Default.aspx.cs files 
+3. Double click on the button to add a method in Default.aspx.cs files 
 
-Right click on solution and then click on Nuget packages to include GroupDocs.Conversion dll into your project. Search for GroupDocs.Conversion as in image and click on install. It will take bit time upto a minute or two depending on net speed. 
+4. Right click on solution and then click on Nuget packages to include GroupDocs.Conversion dll into your project. Search for GroupDocs.Conversion as in image and click on install. It will take bit time upto a minute or two depending on net speed. 
 ![promisechains](https://cloud.githubusercontent.com/assets/19569320/15607595/7fe04698-242d-11e6-9054-62cce58b923f.png)
 
-Open default.aspx.cs file and add the following namepaces
+5. Open default.aspx.cs file and add the following namepaces
 
 `using GroupDocs.Conversion.Config;`
 
@@ -50,7 +50,7 @@ Open default.aspx.cs file and add the following namepaces
 `using System.IO;`
 
 
-Set input and output files path
+6. Set input and output files path
 In case of files on local system
 
   `private string storagePath = @"H:\filestoconvert\"; // input files directory`
@@ -67,7 +67,7 @@ In the same way one can set output files path .
 
 One can also set files path by getting from client side as user input instead of hard coded in server side code and can put that in session or viewstate for further usage.
  
-Loading input files in source list control
+7. Loading input files in source list control
 
 When application runs it loads all the files in source list from the storagePath so putting this code in page load
 
@@ -82,6 +82,50 @@ When application runs it loads all the files in source list from the storagePath
                      lstSourceFiles.Items.Add(file.Name); }
 
              } 
+
+
+8. Explanation about conversion
+
+Conversion of a file to pdf is a three step process.
+
+a. ConversionConfig setting for inputfile path and output file path as
+
+ConversionConfig conversionConfig = new ConversionConfig { OutputPath = outputPath, StoragePath = storagePath };
+Or 
+ConversionConfig conversionConfig = new ConversionConfig (){ OutputPath = outputPath, StoragePath = storagePath };
+
+b. ConversionHandler conversionHandler = new ConversionHandler(conversionConfig);
+
+c. String convertedDocumentPath = conversionHandler.Convert<string>(inputFile, new PdfSaveOptions { OutputType = OutputType.String });
+              
+or Firstly create the PdfSaveOptions object and pass as parameter      
+         
+       PdfSaveOptions saveOptions = new PdfSaveOptions(){OutputType = OutputType.String};
+
+       String convertedDocumentPath = conversionHandler.Convert<string>(inputFile, saveOptions);
+
+During conversion of not supported inputFile conversionHandler.Convert<string> through an exception that file format not supported. In case of supported formats file is converted to PDF with the same name as of input file.
+
+In case of conversion via stream we have to do bit more changes. First two steps are same but bit changes in third step. What stream does is actually read all file data in stream and write as a PDF file for all file formats that may be supported or not. So we have to check first that format is supported or not as 
+
+  var availableConversions = conversionHandler.GetSaveOptions(Path.GetExtension(inputFile).Replace(".", ""));
+
+If format not supported then it will through exception and we will catch it. Next step is creating PdfSaveOptions object
+                          
+PdfSaveOptions saveOptions = new PdfSaveOptions() {
+                                ConvertFileType = PdfSaveOptions.PdfFileType.Pdf,
+                                PageNumber = 1,
+                                NumPagesToConvert = 1,
+                                CustomName = Path.GetFileNameWithoutExtension(inputFile),
+                                OutputType = OutputType.String };
+
+We have to give CustomName of file otherwise it will generate PDF file with some random numbers 
+
+var memStream = new MemoryStream(File.ReadAllBytes(storagePath + "" + inputFile));
+                            
+string convertedDocumentPath = conversionHandler.Convert<String>(memStream, saveOptions);
+
+
 
 
 ### Other Resources
