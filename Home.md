@@ -29,16 +29,17 @@ Adding Custom Fonts
 ###Integration
 GroupDocs.Conversion for .Net can be easily integrated into any type of .Net application either desktop application (windows form based or WPF) or web application either webform based or MVC web application. Converting files to PDF requires just few lines of code. Creating a asp.net webform application and listing all steps to integrate GroupDocs.Conversion for .Net for pdf conversion
 
-1. Create a simple webform application
+Create a simple webform application
 
-2. Design your default.aspx code as below by adding two listbox controls for source and target files along with an asp button control in between
+Design your default.aspx code as below by adding two listbox controls for source and target files along with an asp button control in between
 ![promisechains](https://cloud.githubusercontent.com/assets/19569320/15607652/10180886-242e-11e6-9d5c-387560efea77.png)
-3. Double click on the button to add a method in Default.aspx.cs files 
 
-4. Right click on solution and then click on Nuget packages to include GroupDocs.Conversion dll into your project. Search for GroupDocs.Conversion as in image and click on install. It will take bit time upto a minute or two depending on net speed. 
+Double click on the button to add a method in Default.aspx.cs files 
+
+Right click on solution and then click on Nuget packages to include GroupDocs.Conversion dll into your project. Search for GroupDocs.Conversion as in image and click on install. It will take bit time upto a minute or two depending on net speed. 
 ![promisechains](https://cloud.githubusercontent.com/assets/19569320/15607595/7fe04698-242d-11e6-9054-62cce58b923f.png)
 
-5. Open default.aspx.cs file and add the following namepaces
+Open default.aspx.cs file and add the following namepaces
 
 `using GroupDocs.Conversion.Config;`
 
@@ -49,7 +50,7 @@ GroupDocs.Conversion for .Net can be easily integrated into any type of .Net app
 `using System.IO;`
 
 
-6.  Set input and output files path
+Set input and output files path
 In case of files on local system
 
   `private string storagePath = @"H:\filestoconvert\"; // input files directory`
@@ -66,7 +67,7 @@ In the same way one can set output files path .
 
 One can also set files path by getting from client side as user input instead of hard coded in server side code and can put that in session or viewstate for further usage.
  
-7.  Loading input files in source list control
+Loading input files in source list control
 
 When application runs it loads all the files in source list from the storagePath so putting this code in page load
 
