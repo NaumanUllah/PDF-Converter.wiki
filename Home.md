@@ -123,9 +123,7 @@ We have to give CustomName of file otherwise it will generate PDF file with some
                             
 `string convertedDocumentPath = conversionHandler.Convert<String>(memStream, saveOptions);`
 
-9 - Implementation of Step 8
-
-Define some member variables at class level of Default.aspx.cs below with paths variables
+9 - Define some member variables at class level of Default.aspx.cs below with paths variables
 
 `private string inputFile = string.Empty; `
       
@@ -135,7 +133,82 @@ Define some member variables at class level of Default.aspx.cs below with paths 
 
 `private string convertedDocumentPath = string.Empty; `
 
+10 - Implementation of step 8
 
+As of GUI. We will convert all files listed in source list control to target list control
+on convert button click. Here is code explanation
+
+ protected void btnConvertAll_Click(object sender, EventArgs e) {
+if (lstSourceFiles.Items.Count > 0) //no conversion in case of none of file in source control
+    
+{
+                
+                string outputfilename = string.Empty;
+               //loop through all files
+ foreach (ListItem lstItem in lstSourceFiles.Items)
+                {
+                    inputFile = lstItem.Text;
+
+                    outputfilename = Path.GetFileNameWithoutExtension(inputFile) + ".pdf";
+                    ListItem item = lstTargetFiles.Items.FindByValue(outputfilename); 
+//check that file already not converted and did not exists in target list control
+                    if (item == null)
+                    {
+                        try
+                        {
+                            
+                              //one way
+//step a create ConversionConfig object with source and target file path 
+ conversionConfig = new ConversionConfig { OutputPath = outputPath, StoragePath = storagePath };
+// step b create ConversionHandler object
+ conversionHandler = new ConversionHandler(conversionConfig);
+//step c convert file to pdf with PdfSaveOptions
+
+ convertedDocumentPath = conversionHandler.Convert<string>(inputFile, new PdfSaveOptions { OutputType = OutputType.String });
+                              
+                            /* // another way 
+                            conversionConfig = new ConversionConfig()
+                            {
+                                OutputPath = outputPath,
+                                StoragePath = storagePath,
+                                UseCache = false
+                            };
+
+
+                            ConversionHandler conversionHandler = new ConversionHandler(conversionConfig);
+                            //check whether file suppoted
+                            var availableConversions = conversionHandler.GetSaveOptions(Path.GetExtension(inputFile).Replace(".", ""));
+                            PdfSaveOptions saveOptions = new PdfSaveOptions()
+                            {
+                                ConvertFileType = PdfSaveOptions.PdfFileType.Pdf,
+                                PageNumber = 1,
+                                NumPagesToConvert = 1,
+                                CustomName = Path.GetFileNameWithoutExtension(inputFile),
+                                OutputType = OutputType.String
+                            };
+                            var memStream = new MemoryStream(File.ReadAllBytes(storagePath + "" + inputFile));
+                            convertedDocumentPath = conversionHandler.Convert<String>(memStream, saveOptions);
+                           */
+                            lstTargetFiles.Items.Add(outputfilename);
+                           
+                        }
+                        catch (Exception ex)
+                        {
+                            lblWrongFormat.Text = inputFile + " issue - " + ex.Message;
+                            lblWrongFormat.Visible = true;
+                        }
+
+                    }
+                    else
+                    {
+                        lblConvStatus.Text = inputFile + " file already converted.";
+                    }
+                }
+                lblConvStatus.Text = "Conversion completed.";
+            }
+        }
+
+}
 ### Other Resources
 In order to learn GroupDocs.Conversion for .NET, you may go through the learning resources:
 
