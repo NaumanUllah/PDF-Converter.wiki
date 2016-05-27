@@ -41,17 +41,15 @@ GroupDocs.Conversion for .Net can be easily integrated into any type of .Net app
 
 5. Open default.aspx.cs file and add the following namepaces
 
-`using GroupDocs.Conversion.Config;`
+using GroupDocs.Conversion.Config;
 
-`using GroupDocs.Conversion.Converter.Option;`
+using GroupDocs.Conversion.Converter.Option;
 
-`using GroupDocs.Conversion.Handler;`
+using GroupDocs.Conversion.Handler;
 
-`using System.IO;`
+using System.IO;
 
-
-6. Set input and output files path
-In case of files on local system
+6. Set input and output files path - In case of files on local system
 
   `private string storagePath = @"H:\filestoconvert\"; // input files directory`
 
@@ -63,9 +61,7 @@ If hosted script then path can be set by HttpContext.Current.Server.MapPath("~/f
 
   `private string storagePath = Path.Combine(filepath, fileName);`
 
-In the same way one can set output files path . 
-
-One can also set files path by getting from client side as user input instead of hard coded in server side code and can put that in session or viewstate for further usage.
+In the same way one can set output files path. One can also set files path by getting from client side as user input instead of hard coded in server side code and can put that in session or viewstate for further usage.
  
 7. Loading input files in source list control
 
@@ -90,40 +86,42 @@ Conversion of a file to pdf is a three step process.
 
 a. ConversionConfig setting for inputfile path and output file path as
 
-ConversionConfig conversionConfig = new ConversionConfig { OutputPath = outputPath, StoragePath = storagePath };
+`ConversionConfig conversionConfig = new ConversionConfig { OutputPath = outputPath, StoragePath = storagePath };`
+
 Or 
-ConversionConfig conversionConfig = new ConversionConfig (){ OutputPath = outputPath, StoragePath = storagePath };
 
-b. ConversionHandler conversionHandler = new ConversionHandler(conversionConfig);
+`ConversionConfig conversionConfig = new ConversionConfig (){ OutputPath = outputPath, StoragePath = storagePath };`
 
-c. String convertedDocumentPath = conversionHandler.Convert<string>(inputFile, new PdfSaveOptions { OutputType = OutputType.String });
+b. `ConversionHandler conversionHandler = new ConversionHandler(conversionConfig);`
+
+c. `String convertedDocumentPath = conversionHandler.Convert<string>(inputFile, new PdfSaveOptions { OutputType = OutputType.String });`
               
 or Firstly create the PdfSaveOptions object and pass as parameter      
          
-       PdfSaveOptions saveOptions = new PdfSaveOptions(){OutputType = OutputType.String};
+      ` PdfSaveOptions saveOptions = new PdfSaveOptions(){OutputType = OutputType.String};`
 
-       String convertedDocumentPath = conversionHandler.Convert<string>(inputFile, saveOptions);
+       `String convertedDocumentPath = conversionHandler.Convert<string>(inputFile, saveOptions);`
 
 During conversion of not supported inputFile conversionHandler.Convert<string> through an exception that file format not supported. In case of supported formats file is converted to PDF with the same name as of input file.
 
 In case of conversion via stream we have to do bit more changes. First two steps are same but bit changes in third step. What stream does is actually read all file data in stream and write as a PDF file for all file formats that may be supported or not. So we have to check first that format is supported or not as 
 
-  var availableConversions = conversionHandler.GetSaveOptions(Path.GetExtension(inputFile).Replace(".", ""));
+`  var availableConversions = conversionHandler.GetSaveOptions(Path.GetExtension(inputFile).Replace(".", ""));`
 
 If format not supported then it will through exception and we will catch it. Next step is creating PdfSaveOptions object
                           
-PdfSaveOptions saveOptions = new PdfSaveOptions() {
-                                ConvertFileType = PdfSaveOptions.PdfFileType.Pdf,
-                                PageNumber = 1,
-                                NumPagesToConvert = 1,
-                                CustomName = Path.GetFileNameWithoutExtension(inputFile),
-                                OutputType = OutputType.String };
+`PdfSaveOptions saveOptions = new PdfSaveOptions() {`
+                                `ConvertFileType = PdfSaveOptions.PdfFileType.Pdf,`
+                                `PageNumber = 1,`
+                                `NumPagesToConvert = 1,`
+                                `CustomName = Path.GetFileNameWithoutExtension(inputFile),`
+                                `OutputType = OutputType.String };`
 
 We have to give CustomName of file otherwise it will generate PDF file with some random numbers 
 
-var memStream = new MemoryStream(File.ReadAllBytes(storagePath + "" + inputFile));
+`var memStream = new MemoryStream(File.ReadAllBytes(storagePath + "" + inputFile));`
                             
-string convertedDocumentPath = conversionHandler.Convert<String>(memStream, saveOptions);
+`string convertedDocumentPath = conversionHandler.Convert<String>(memStream, saveOptions);`
 
 
 
