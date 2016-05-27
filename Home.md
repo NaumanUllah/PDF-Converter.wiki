@@ -40,13 +40,11 @@ GroupDocs.Conversion for .Net can be easily integrated into any type of .Net app
 
 5. Open default.aspx.cs file and add the following namepaces
 
-        using GroupDocs.Conversion.Config;
+`using GroupDocs.Conversion.Config;`
+`using GroupDocs.Conversion.Converter.Option;`
+`using GroupDocs.Conversion.Handler;`
+`using System.IO;`
 
-        using GroupDocs.Conversion.Converter.Option;
-
-       using GroupDocs.Conversion.Handler;
-
-       using System.IO;
 
 
 ### Other Resources
