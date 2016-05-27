@@ -41,15 +41,15 @@ GroupDocs.Conversion for .Net can be easily integrated into any type of .Net app
 
 5. Open default.aspx.cs file and add the following namepaces
 
-using GroupDocs.Conversion.Config;
+`using GroupDocs.Conversion.Config;`
 
-using GroupDocs.Conversion.Converter.Option;
+`using GroupDocs.Conversion.Converter.Option;`
 
-using GroupDocs.Conversion.Handler;
+`using GroupDocs.Conversion.Handler;`
 
-using System.IO;
+`using System.IO;`
 
-6. Set input and output files path - In case of files on local system
+6 - Set input and output files path - In case of files on local system
 
   `private string storagePath = @"H:\filestoconvert\"; // input files directory`
 
@@ -63,7 +63,7 @@ If hosted script then path can be set by HttpContext.Current.Server.MapPath("~/f
 
 In the same way one can set output files path. One can also set files path by getting from client side as user input instead of hard coded in server side code and can put that in session or viewstate for further usage.
  
-7. Loading input files in source list control
+7 - Loading input files in source list control
 
 When application runs it loads all the files in source list from the storagePath so putting this code in page load
 
@@ -80,7 +80,7 @@ When application runs it loads all the files in source list from the storagePath
              } 
 
 
-8. Explanation about conversion
+8 - Explanation about conversion
 
 Conversion of a file to pdf is a three step process.
 
