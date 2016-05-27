@@ -99,10 +99,10 @@ c. `String convertedDocumentPath = conversionHandler.Convert<string>(inputFile, 
               
 or Firstly create the PdfSaveOptions object and pass as parameter      
        
-   ```    PdfSaveOptions saveOptions = new PdfSaveOptions(){OutputType = OutputType.String};
+       PdfSaveOptions saveOptions = new PdfSaveOptions(){OutputType = OutputType.String};
 
        String convertedDocumentPath = conversionHandler.Convert<string>(inputFile, saveOptions);
-```
+
 During conversion of not supported inputFile conversionHandler.Convert<string> through an exception that file format not supported. In case of supported formats file is converted to PDF with the same name as of input file.
 
 In case of conversion via stream we have to do bit more changes. First two steps are same but bit changes in third step. What stream does is actually read all file data in stream and write as a PDF file for all file formats that may be supported or not. So we have to check first that format is supported or not as 
@@ -110,20 +110,25 @@ In case of conversion via stream we have to do bit more changes. First two steps
 `var availableConversions = conversionHandler.GetSaveOptions(Path.GetExtension(inputFile).Replace(".", ""));`
 
 If format not supported then it will through exception and we will catch it. Next step is creating PdfSaveOptions object
+
 ```
 PdfSaveOptions saveOptions = new PdfSaveOptions() {
                                 ConvertFileType = PdfSaveOptions.PdfFileType.Pdf,
                                 PageNumber = 1,
                                 NumPagesToConvert = 1,
                                 CustomName = Path.GetFileNameWithoutExtension(inputFile),
-                                OutputType = OutputType.String };
+                                OutputType = OutputType.String 
+};
 ```
 We have to give CustomName of file otherwise it will generate PDF file with some random numbers 
+
 ```
 var memStream = new MemoryStream(File.ReadAllBytes(storagePath + "" + inputFile));
                             
 string convertedDocumentPath = conversionHandler.Convert<String>(memStream, saveOptions);
+
 ```
+
 9 - Define some member variables at class level of Default.aspx.cs below with paths variables
 
 ```
@@ -134,13 +139,16 @@ ConversionConfig conversionConfig = null;
 ConversionHandler conversionHandler = null;
 
 private string convertedDocumentPath = string.Empty; 
+
 ```
 
 10 - Implementation of step 8
 
 As of GUI. We will convert all files listed in source list control to target list control
 on convert button click. Here is code explanation
+
 ```
+
  protected void btnConvertAll_Click(object sender, EventArgs e) {
 
  if (lstSourceFiles.Items.Count > 0) //no conversion in case of none of file in source control
@@ -212,8 +220,8 @@ on convert button click. Here is code explanation
              }
          }
  }
-```
 
+```
 
 ### Other Resources
 In order to learn GroupDocs.Conversion for .NET, you may go through the learning resources:
