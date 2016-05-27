@@ -48,6 +48,38 @@ GroupDocs.Conversion for .Net can be easily integrated into any type of .Net app
 
 `using System.IO;`
 
+6. set input and output files path
+
+ In case of files on local system
+
+  `private string storagePath = @"H:\filestoconvert\"; // input files directory`
+
+  `private string outputPath = @"E:\convertedfiles\";`
+
+If hosted script then path can be set by HttpContext.Current.Server.MapPath("~/filesfoldername " + filePath) or  Server.MapPath("~/App_Data/uploads") .....
+
+  `var filepath = HttpContext.Current.Server.MapPath("~/inutfilesfoldername");`
+
+  `private string storagePath = Path.Combine(filepath, fileName);`
+
+In the same way one can set output files path . 
+
+One can also set files path by getting from client side as user input instead of hard coded in server side code and can put that in session or viewstate for further usage.
+
+ 
+7. Loading input files in source list control
+
+When application runs it loads all the files in source list from the storagePath so putting this code in page load
+
+> if (!Page.IsPostBack)
+>             {
+>                 DirectoryInfo dinfo = new DirectoryInfo(storagePath);
+>                 FileInfo[] Files = dinfo.GetFiles("*.*");
+>                 foreach (FileInfo file in Files)
+>                 {
+>                     lstSourceFiles.Items.Add(file.Name);
+>                 }
+>             } 
 
 
 ### Other Resources
