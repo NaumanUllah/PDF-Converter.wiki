@@ -137,7 +137,7 @@ We have to give CustomName of file otherwise it will generate PDF file with some
 
 As of GUI. We will convert all files listed in source list control to target list control
 on convert button click. Here is code explanation
-
+```
  `protected void btnConvertAll_Click(object sender, EventArgs e) {`
 
  `if (lstSourceFiles.Items.Count > 0) //no conversion in case of none of file in source control`
@@ -210,7 +210,7 @@ on convert button click. Here is code explanation
          }
  }
 
-
+```
 ### Other Resources
 In order to learn GroupDocs.Conversion for .NET, you may go through the learning resources:
 
